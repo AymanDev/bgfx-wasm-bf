@@ -1,0 +1,12 @@
+FileVersion = 1
+
+[Project]
+Name = "bgfx-bf"
+TargetType = "BeefLib"
+StartupObject = "Program"
+
+[Configs.Debug.wasm32]
+OtherLinkFlags = "$(LinkFlags) -sGL_ENABLE_GET_PROC_ADDRESS=1 -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2 \"$(ProjectDir)/dist/bgfx-debug.a\" \"$(ProjectDir)/dist/bimg-debug.a\" \"$(ProjectDir)/dist/bimg_decode-debug.a\" \"$(ProjectDir)/dist/bx-debug.a\""
+
+[Configs.Release.wasm32]
+OtherLinkFlags = "$(LinkFlags) -sGL_ENABLE_GET_PROC_ADDRESS=1  -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2 \"$(ProjectDir)/dist/bgfx.a\" \"$(ProjectDir)/dist/bimg.a\" \"$(ProjectDir)/dist/bimg_decode.a\" \"$(ProjectDir)/dist/bx-release.a\""
